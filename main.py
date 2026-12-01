@@ -32,9 +32,13 @@ MAX_CHARS = 1000
 
 
 def acceptable(text):
-    if not text or not text.strip():
+    if not text or text != text.strip():
         return False
     if len(text) > MAX_CHARS:
+        return False
+    # 14 non-empty lines, no trailing newline, no blank lines.
+    lines = text.split("\n")
+    if len(lines) != 14 or any(not line.strip() for line in lines):
         return False
     return all(c.isprintable() or c == "\n" for c in text)
 
